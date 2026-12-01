@@ -1,0 +1,8 @@
+.venv/
+.wheel-test/
+__pycache__/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.env
