@@ -1,7 +1,31 @@
+# tells pip which tool builds the package and what it needs to do that
 [build-system]
-requires=["setuptools>=61"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=61"]     # setuptools 61+ is the first version that reads [project] from this file
+build-backend = "setuptools.build_meta"    # the part of setuptools that actually makes the .tar.gz and .whl
+
+# info about the package itself (this is what shows up when someone runs pip show)
 [project]
-name="movie-booking-system"
-version="1.0.0"
-description="Assignment starter repository"
+name = "movie-booking-system"# the name you pip install
+dynamic = ["version"]      # version isn't typed here, it gets read from the code (see the bottom of the file)
+description = "A small movie ticket booking system for CSCN73010 Assignment 4"
+readme = "README.md"      # the README becomes the package's long description
+requires-python = ">=3.10"      # stops pip from installing it on old Python versions
+authors = [{ name = "Matthew Santos" }]
+dependencies = []      # the app only uses the standard library, so nothing extra gets installed
+
+# creates a real terminal command when the package is installed
+[project.scripts]
+movie-booking = "movie_booking.cli:main"     # typing movie-booking runs the main() function in cli.py
+
+# tells setuptools the code lives in the src folder (src layout)
+[tool.setuptools.packages.find]
+where = ["src"]      # only look inside src, so tests and drivers don't end up in the package
+
+# where the version number comes from
+[tool.setuptools.dynamic]
+version = { attr = "movie_booking.__version__" }       # reads __version__ from __init__.py so the version is only written in one place
+
+# settings for pytest
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]      # lets tests import movie_booking (from src) and the drivers folder (from the root)
+testpaths = ["tests"]       # only look for tests in the tests folder
